@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOPI NUSANTARA - Premium Kopi Nusantara</title>
+  <meta name="description" content="KOPI NUSANTARA - Nikmati aneka kopi premium Nusantara: Kopi Hitam, Kopi Susu, Cappuccino, dan masih banyak lagi.">
+  <meta name="keywords" content="kopi nusantara, kopi hitam, kopi susu, cappuccino, kopi indonesia, kopi terbaik">
+  <meta name="author" content="KOPI NUSANTARA">
+  <meta property="og:title" content="KOPI NUSANTARA - Premium Kopi Nusantara">
+  <meta property="og:description" content="Nikmati aneka kopi premium Nusantara dengan cita rasa autentik.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kopi-nusantara.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+<div id="menuOverlay" class="menu-overlay fixed inset-0 bg-black/60 z-40" onclick="closeMenu()"></div>
+<div class="bean-rain">
+  <div class="bean-layer bean-layer--back">
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light"></div>
+    <div class="bean bean--light bean--float"></div>
+    <div class="bean bean--light"></div>
+  </div>
+  <div class="bean-layer bean-layer--mid">
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium"></div>
+    <div class="bean bean--medium bean--float"></div>
+    <div class="bean bean--medium"></div>
+  </div>
+  <div class="bean-layer bean-layer--front">
+    <div class="bean bean--dark bean--sparkle"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark bean--sparkle"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark"></div>
+    <div class="bean bean--dark bean--scatter"></div>
+    <div class="bean bean--dark bean--scatter"></div>
+    <div class="bean bean--dark bean--scatter"></div>
+    <div class="bean bean--dark bean--float"></div>
+  </div>
+</div>
+
+<div class="golden-dust">
+  <div class="dust"></div><div class="dust"></div><div class="dust"></div><div class="dust"></div><div class="dust"></div>
+  <div class="dust"></div><div class="dust"></div><div class="dust"></div><div class="dust"></div><div class="dust"></div>
+</div>
+
+<div class="aroma-container">
+  <div class="aroma"></div><div class="aroma"></div><div class="aroma"></div><div class="aroma"></div>
+  <div class="aroma"></div><div class="aroma"></div><div class="aroma"></div><div class="aroma"></div>
+</div>
+
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 nav-blur">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center transition-transform group-hover:rotate-12">
+          <i class="fas fa-utensils text-white text-lg"></i>
+        </div>
+        <span class="text-white font-display text-xl font-bold tracking-wide">KOPI <span class="text-gold">NUSANTARA</span></span>
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#home" class="nav-link text-white/80 hover:text-gold transition-fast text-sm font-medium">Beranda</a>
+        <a href="#about" class="nav-link text-white/80 hover:text-gold transition-fast text-sm font-medium">Tentang</a>
+        <a href="#products" class="nav-link text-white/80 hover:text-gold transition-fast text-sm font-medium">Menu</a>
+        <a href="#testimonials" class="nav-link text-white/80 hover:text-gold transition-fast text-sm font-medium">Testimoni</a>
+        <a href="#contact" class="nav-link text-white/80 hover:text-gold transition-fast text-sm font-medium">Kontak</a>
+      </div>
+      <button id="menuToggle" class="lg:hidden w-10 h-10 flex items-center justify-center text-white" onclick="toggleMenu()" aria-label="Toggle menu">
+        <i id="menuIcon" class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-brown-dark z-50 pt-20 px-6 shadow-2xl">
+  <div class="flex flex-col gap-2">
+    <a href="#home" class="text-white/70 hover:text-gold transition-fast py-3 px-4 rounded-xl hover:bg-white/5 text-sm font-medium" onclick="closeMenu()"><i class="fas fa-home w-6 text-gold"></i> Beranda</a>
+    <a href="#about" class="text-white/70 hover:text-gold transition-fast py-3 px-4 rounded-xl hover:bg-white/5 text-sm font-medium" onclick="closeMenu()"><i class="fas fa-store w-6 text-gold"></i> Tentang</a>
+    <a href="#products" class="text-white/70 hover:text-gold transition-fast py-3 px-4 rounded-xl hover:bg-white/5 text-sm font-medium" onclick="closeMenu()"><i class="fas fa-utensils w-6 text-gold"></i> Menu</a>
+    <a href="#testimonials" class="text-white/70 hover:text-gold transition-fast py-3 px-4 rounded-xl hover:bg-white/5 text-sm font-medium" onclick="closeMenu()"><i class="fas fa-star w-6 text-gold"></i> Testimoni</a>
+    <a href="#contact" class="text-white/70 hover:text-gold transition-fast py-3 px-4 rounded-xl hover:bg-white/5 text-sm font-medium" onclick="closeMenu()"><i class="fas fa-envelope w-6 text-gold"></i> Kontak</a>
+  </div>
+</div>
+
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/images/hero-bg.jpg" alt="Kopi Nusantara" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 hero-overlay"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#2C1810] via-transparent to-transparent"></div>
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="glow-pulse"></div>
+    <div class="glow-pulse"></div>
+    <div class="glow-pulse"></div>
+    <div class="bg-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left animate-fadeIn">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 bg-green-400 rounded-full" style="animation: pulse 2s infinite;"></span>
+          <span class="text-white/80 text-xs font-medium tracking-wider uppercase">Buka Setiap Hari</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6 hero-title">
+          <span>Nikmati</span> <span class="text-gold">Kopi Premium</span><br>
+          <span>Cita Rasa Nusantara</span>
+        </h1>
+        <p class="text-white/70 text-base md:text-lg lg:text-xl max-w-xl mb-8 leading-relaxed">
+          Rasakan kenikmatan autentik kopi Nusantara pilihan, dari biji kopi terbaik yang diproses dengan penuh cinta dan keahlian.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#products" class="btn-primary text-base">
+            <i class="fas fa-utensils"></i> Lihat Menu
+            <i class="fas fa-arrow-right text-sm"></i>
+          </a>
+          <a href="#contact" class="btn-outline text-base border-white/30 text-white hover:bg-white hover:text-brown-dark">
+            <i class="fas fa-map-marker-alt"></i> Kunjungi Kami
+          </a>
+        </div>
+        <div class="flex items-center gap-2 text-gold text-sm mt-10 justify-center lg:justify-start">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <span class="text-white/60 text-xs ml-2">500+ Pelanggan Puas</span>
+        </div>
+      </div>
+      <div class="hidden lg:flex justify-center items-center animate-slideUp">
+        <div class="relative">
+          <div class="w-80 h-96 rounded-3xl overflow-hidden shadow-2xl">
+            <img src="assets/images/hero-food.jpg" alt="Kopi Nusantara" class="w-full h-full object-cover">
+            <div class="steam-wisps">
+              <div class="wisp"></div>
+              <div class="wisp"></div>
+              <div class="wisp"></div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-4 shadow-xl">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center">
+                <i class="fas fa-award text-white text-xl"></i>
+              </div>
+              <div>
+                <p class="text-white font-bold text-lg">100%</p>
+                <p class="text-white/70 text-xs">Halal & Berkualitas</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 glass rounded-2xl p-3 shadow-xl">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-heart text-red-400"></i>
+              <span class="text-white text-sm font-medium">Terbaik 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 w-full">
+    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 35C840 40 960 50 1080 50C1200 50 1320 40 1380 35L1440 30V60H0Z" fill="#FDFCFB"/>
+    </svg>
+  </div>
+</section>
+
+<section id="about" class="py-20 lg:py-28 bg-cream-light relative">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="bg-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-gold mb-4">Tentang Kami</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-brown-dark mb-4 section-title">
+        Cerita <span class="text-gold">KOPI NUSANTARA</span>
+      </h2>
+      <div class="section-divider gold mx-auto"></div>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="relative reveal">
+        <div class="rounded-3xl overflow-hidden shadow-medium">
+          <img src="assets/images/food-interior.jpg" alt="Kedai Kopi Nusantara" class="w-full h-[400px] lg:h-[500px] object-cover">
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl p-5 shadow-gold hidden lg:block">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-brown-dark flex items-center justify-center">
+              <i class="fas fa-leaf text-gold text-xl"></i>
+            </div>
+            <div>
+              <p class="text-brown-dark font-display text-2xl font-bold">Sejak 2019</p>
+              <p class="text-brown text-sm">Cita Rasa Asli</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="text-brown text-lg leading-relaxed mb-6">
+          <span class="text-gold font-semibold">KOPI NUSANTARA</span> lahir dari kecintaan yang mendalam terhadap kekayaan kopi Nusantara. Kami percaya bahwa setiap cangkir kopi menyimpan cerita — dari biji yang dipetik hingga racikan yang sempurna.
+        </p>
+        <p class="text-brown/80 leading-relaxed mb-8">
+          Berdiri sejak tahun 2019, kami berkomitmen untuk menghadirkan pengalaman ngopi premium yang autentik. Dari pemilihan biji kopi terbaik, proses sangrai yang presisi, hingga penyajian yang estetik — setiap detail kami perhatikan untuk memastikan setiap tegukan adalah kebahagiaan.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="text-center p-4 rounded-2xl bg-white shadow-soft">
+            <p class="text-2xl md:text-3xl font-display font-bold text-gold counter-number" data-target="500">500</p>
+            <p class="text-brown text-xs md:text-sm font-medium mt-1">Pelanggan Setia</p>
+          </div>
+          <div class="text-center p-4 rounded-2xl bg-white shadow-soft">
+            <p class="text-2xl md:text-3xl font-display font-bold text-gold counter-number" data-target="20">20</p>
+            <p class="text-brown text-xs md:text-sm font-medium mt-1">Varian Kopi</p>
+          </div>
+          <div class="text-center p-4 rounded-2xl bg-white shadow-soft">
+            <p class="text-2xl md:text-3xl font-display font-bold text-gold counter-number" data-target="10">10</p>
+            <p class="text-brown text-xs md:text-sm font-medium mt-1">Cabang</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fas fa-eye text-gold text-sm"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-brown-dark text-sm">Visi</h4>
+              <p class="text-brown/70 text-xs leading-relaxed">Menjadi kedai kopi nusantara terdepan yang mendunia.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <i class="fas fa-bullseye text-gold text-sm"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-brown-dark text-sm">Misi</h4>
+              <p class="text-brown/70 text-xs leading-relaxed">Menyajikan kopi berkualitas dengan biji pilihan dan harga terjangkau.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="advantages" class="py-20 lg:py-28 bg-cream relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-gold mb-4">Mengapa Kami</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-brown-dark mb-4 section-title">
+        Keunggulan <span class="text-gold">Kami</span>
+      </h2>
+      <div class="section-divider gold mx-auto"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      <div class="advantage-card stagger-item bg-white rounded-3xl p-6 lg:p-8 shadow-soft text-center group hover:shadow-gold-lg">
+        <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+          <i class="fas fa-leaf text-white text-2xl"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-brown-dark mb-3">Biji Kopi Terbaik</h3>
+        <p class="text-brown/70 text-sm leading-relaxed">100% biji kopi pilihan dari perkebunan Nusantara, dipetik langsung pada tingkat kematangan optimal.</p>
+      </div>
+      <div class="advantage-card stagger-item bg-white rounded-3xl p-6 lg:p-8 shadow-soft text-center group hover:shadow-gold-lg">
+        <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+          <i class="fas fa-mortar-pestle text-white text-2xl"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-brown-dark mb-3">Sangrai Manual</h3>
+        <p class="text-brown/70 text-sm leading-relaxed">Proses sangrai manual oleh roaster berpengalaman, menghasilkan cita rasa kopi yang kaya dan kompleks.</p>
+      </div>
+      <div class="advantage-card stagger-item bg-white rounded-3xl p-6 lg:p-8 shadow-soft text-center group hover:shadow-gold-lg">
+        <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+          <i class="fas fa-user-chef text-white text-2xl"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-brown-dark mb-3">Barista Ahli</h3>
+        <p class="text-brown/70 text-sm leading-relaxed">Tim barista profesional dengan passion tinggi di bidang kopi dan latte art.</p>
+      </div>
+      <div class="advantage-card stagger-item bg-white rounded-3xl p-6 lg:p-8 shadow-soft text-center group hover:shadow-gold-lg">
+        <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform">
+          <i class="fas fa-store text-white text-2xl"></i>
+        </div>
+        <h3 class="font-display text-lg font-bold text-brown-dark mb-3">Suasana Nyaman</h3>
+        <p class="text-brown/70 text-sm leading-relaxed">Interior hangat dengan sentuhan tradisional yang nyaman untuk work-from-cafe atau bersantai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="py-20 lg:py-28 bg-cream-light relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-gold mb-4">Menu Kami</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-brown-dark mb-4 section-title">
+        Menu <span class="text-gold">Unggulan</span>
+      </h2>
+      <div class="section-divider gold mx-auto"></div>
+      <p class="text-brown/70 max-w-2xl mx-auto mt-4">Kami menyajikan berbagai pilihan kopi Nusantara premium yang dibuat dari biji kopi berkualitas terbaik.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-kopi-hitam.jpg" alt="Kopi Hitam Nusantara" class="product-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <span class="badge badge-gold bg-white/90 text-brown-dark">Terlaris</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="text-brown/50 text-xs ml-1">(89)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Kopi Hitam Nusantara</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Kopi hitam pilihan dari biji kopi Nusantara terbaik, diseduh dengan teknik tradisional warisan leluhur.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 15.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> 250 ml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-kopi-susu.jpg" alt="Kopi Susu Nusantara" class="product-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <span class="badge bg-brown-dark text-white">Favorit</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="text-brown/50 text-xs ml-1">(72)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Kopi Susu Nusantara</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Perpaduan sempurna antara espresso dan susu segar, menciptakan harmoni rasa yang lembut dan creamy.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 18.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> 300 ml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-cappuccino.jpg" alt="Cappuccino Premium" class="product-img w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="text-brown/50 text-xs ml-1">(65)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Cappuccino Premium</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Cappuccino dengan busa susu velvety dan taburan coklat bubuk, disajikan hangat untuk pagi yang sempurna.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 22.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> 300 ml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-caramel-macchiato.jpg" alt="Caramel Macchiato" class="product-img w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="text-brown/50 text-xs ml-1">(58)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Caramel Macchiato</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Espresso bertemu dengan saus karamel dan susu steaming, menciptakan rasa manis yang memanjakan lidah.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 25.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> 350 ml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-espresso.jpg" alt="Espresso Dobel" class="product-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <span class="badge badge-gold bg-white/90 text-brown-dark">Promo</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span class="text-brown/50 text-xs ml-1">(43)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Espresso Dobel</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Dobel shot espresso murni dengan crema sempurna, cocok untuk pecinta kopi sejati yang menginginkan sensasi kuat.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 12.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> 60 ml</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card stagger-item bg-white rounded-3xl shadow-soft group hover:shadow-gold-lg transition-all">
+        <div class="relative h-56 overflow-hidden rounded-t-3xl">
+          <img src="assets/images/product-kopi-bundle.jpg" alt="Kopi Bundle" class="product-img w-full h-full object-cover">
+          <div class="absolute top-4 left-4">
+            <span class="badge bg-brown-dark text-white">Best Value</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-1 text-gold text-sm mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span class="text-brown/50 text-xs ml-1">(51)</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-brown-dark">Kopi Bundle</h3>
+          <p class="text-brown/70 text-sm mt-2 leading-relaxed">Paket lengkap berisi Kopi Hitam, Kopi Susu, dan Cappuccino — puaskan selera ngopi dalam satu paket spesial.</p>
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-cream">
+            <span class="text-gold font-display text-xl font-bold">Rp 40.000</span>
+            <span class="text-brown/50 text-xs"><i class="far fa-clock"></i> Untuk 2 orang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-12 reveal">
+      <a href="#contact" class="btn-dark">
+        <i class="fas fa-book-open"></i> Lihat Menu Lengkap
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="testimonials" class="py-20 lg:py-28 bg-brown-dark relative overflow-hidden">
+  <div class="absolute top-20 left-20 w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-20 right-20 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="bg-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-cream mb-4">Testimoni</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-4 section-title">
+        Apa Kata <span class="text-gold">Pelanggan</span>
+      </h2>
+      <div class="section-divider gold mx-auto"></div>
+    </div>
+    <div id="testimonialGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Kopi Hitam Nusantaranya juara banget! Aromanya kuat, rasanya pas di lidah. Pasti balik lagi!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">SA</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Sarah Azzahra</h4>
+            <p class="text-brown/50 text-xs">Mahasiswi</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Kopi Susunya mantap! Perpaduan espresso dan susunya pas banget, creamy dan gak pahit. Tempat favorit gua kalau lagi ngopi."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">RP</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Rizky Pratama</h4>
+            <p class="text-brown/50 text-xs">Karyawan Swasta</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Cappuccinonya sempurna banget, busa susunya lembut dan latte art-nya cantik. Recommended buat nongkrong!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">DK</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Dinda Karina</h4>
+            <p class="text-brown/50 text-xs">Content Creator</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card hidden md:block">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Kopi Bundle pas buat berdua sama pacar. Lengkap semua, porsinya pas, worth it banget!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">AS</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Andi Saputra</h4>
+            <p class="text-brown/50 text-xs">Freelancer</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card hidden lg:block">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Caramel Macchiatonya manis legit, asam kopinya masih kerasa. Tempatnya juga bersih dan pelayanannya ramah."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">BH</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Budi Hartono</h4>
+            <p class="text-brown/50 text-xs">Pengusaha</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card hidden lg:block">
+        <div class="flex items-center gap-1 text-gold mb-3">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="text-brown/80 leading-relaxed mb-4 text-sm">"Tempatnya aesthetic banget, cocok buat work-from-cafe sambil ngopi. Espresso Dobelnya wajib dicoba!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-brown-dark font-bold text-sm">MI</div>
+          <div>
+            <h4 class="font-semibold text-brown-dark text-sm">Maya Indah</h4>
+            <p class="text-brown/50 text-xs">Designer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-20 lg:py-28 bg-cream-light relative">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16 reveal">
+      <span class="badge badge-gold mb-4">Hubungi Kami</span>
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-brown-dark mb-4 section-title">
+        Kontak <span class="text-gold">Kami</span>
+      </h2>
+      <div class="section-divider gold mx-auto"></div>
+      <p class="text-brown/70 max-w-2xl mx-auto mt-4">Ada pertanyaan atau ingin reservasi? Jangan ragu untuk menghubungi kami!</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <div class="reveal">
+        <form id="contactForm" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="form-label" for="name">Nama Lengkap</label>
+              <input type="text" id="name" class="form-input" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div>
+              <label class="form-label" for="phone">Nomor Telepon</label>
+              <input type="tel" id="phone" class="form-input" placeholder="08xxxxxxxxxx" required>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="email">Email</label>
+            <input type="email" id="email" class="form-input" placeholder="contoh@email.com">
+          </div>
+          <div>
+            <label class="form-label" for="subject">Subjek</label>
+            <select id="subject" class="form-input">
+              <option value="">Pilih subjek...</option>
+              <option value="Pemesanan">Pemesanan</option>
+              <option value="Reservasi">Reservasi Tempat</option>
+              <option value="Kritik & Saran">Kritik & Saran</option>
+              <option value="Kerjasama">Kerjasama</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div id="ratingWrap" class="hidden">
+            <label class="form-label">Rating</label>
+            <div id="starRating" class="flex items-center gap-1 text-2xl mb-3">
+              <i class="far fa-star cursor-pointer transition-fast hover:text-gold" data-star="1"></i>
+              <i class="far fa-star cursor-pointer transition-fast hover:text-gold" data-star="2"></i>
+              <i class="far fa-star cursor-pointer transition-fast hover:text-gold" data-star="3"></i>
+              <i class="far fa-star cursor-pointer transition-fast hover:text-gold" data-star="4"></i>
+              <i class="far fa-star cursor-pointer transition-fast hover:text-gold" data-star="5"></i>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="message">Pesan</label>
+            <textarea id="message" rows="4" class="form-input" placeholder="Tulis pesan Anda di sini..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center text-base">
+            <i class="fas fa-paper-plane"></i> Kirim Pesan
+          </button>
+        </form>
+        <div id="formSuccess" class="hidden mt-4 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700 text-sm text-center">
+          <i class="fas fa-check-circle text-green-500 mr-2"></i> Terima kasih! Pesan Anda telah terkirim. Kami akan menghubungi Anda segera.
+        </div>
+      </div>
+      <div class="space-y-6 reveal">
+        <div class="bg-white rounded-2xl p-6 lg:p-8 shadow-soft">
+          <h3 class="font-display text-xl font-bold text-brown-dark mb-6">Informasi Kontak</h3>
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-envelope text-white"></i>
+              </div>
+              <div>
+                <p class="text-sm text-brown/50">Email</p>
+                <a href="mailto:hello@kopi-nusantara.com" class="text-brown-dark font-medium hover:text-gold transition-fast">hello@kopi-nusantara.com</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-map-marker-alt text-white"></i>
+              </div>
+              <div>
+                <p class="text-sm text-brown/50">Alamat</p>
+                <p class="text-brown-dark font-medium">Jl. Kopi Nikmat No. 45, Jakarta Pusat<br>Indonesia 12345</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl gold-gradient flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-clock text-white"></i>
+              </div>
+              <div>
+                <p class="text-sm text-brown/50">Jam Operasional</p>
+                <p class="text-brown-dark font-medium">Senin - Jumat: 10.00 - 22.00</p>
+                <p class="text-brown-dark font-medium">Sabtu - Minggu: 09.00 - 23.00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://instagram.com/kopi.nusantara" target="_blank" class="w-12 h-12 rounded-xl bg-brown-dark flex items-center justify-center text-white hover:bg-brown transition-fast hover:scale-105"><i class="fab fa-instagram text-lg"></i></a>
+          <a href="https://facebook.com/kopi.nusantara" target="_blank" class="w-12 h-12 rounded-xl bg-brown-dark flex items-center justify-center text-white hover:bg-brown transition-fast hover:scale-105"><i class="fab fa-facebook-f text-lg"></i></a>
+          <a href="https://twitter.com/kopi_nusantara" target="_blank" class="w-12 h-12 rounded-xl bg-brown-dark flex items-center justify-center text-white hover:bg-brown transition-fast hover:scale-105"><i class="fab fa-x-twitter text-lg"></i></a>
+          <a href="https://tiktok.com/@kopi.nusantara" target="_blank" class="w-12 h-12 rounded-xl bg-brown-dark flex items-center justify-center text-white hover:bg-brown transition-fast hover:scale-105"><i class="fab fa-tiktok text-lg"></i></a>
+        </div>
+        <div class="map-container shadow-soft">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.374283996259!2d106.827674!3d-6.227614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3a0b0c0b0c1%3A0x0!2sJakarta%20Pusat!5e0!3m2!1sid!2sid!4v1690000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-brown-dark relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold/5 rounded-full blur-3xl"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center"><i class="fas fa-utensils text-white"></i></div>
+          <span class="text-white font-display text-xl font-bold">KOPI <span class="text-gold">NUSANTARA</span></span>
+        </div>
+        <p class="text-white/50 text-sm leading-relaxed mb-6">Premium coffee experience dengan biji kopi nusantara terbaik. Disangrai dengan cinta untuk Anda.</p>
+        <div class="flex gap-2">
+          <a href="https://instagram.com/kopi.nusantara" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-gold hover:text-brown-dark transition-fast"><i class="fab fa-instagram"></i></a>
+          <a href="https://facebook.com/kopi.nusantara" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-gold hover:text-brown-dark transition-fast"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/kopi_nusantara" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-gold hover:text-brown-dark transition-fast"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://tiktok.com/@kopi.nusantara" target="_blank" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-gold hover:text-brown-dark transition-fast"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-display text-base font-semibold mb-5">Navigasi</h4>
+        <ul class="space-y-3">
+          <li><a href="#home" class="text-white/50 hover:text-gold transition-fast text-sm">Beranda</a></li>
+          <li><a href="#about" class="text-white/50 hover:text-gold transition-fast text-sm">Tentang Kami</a></li>
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Menu</a></li>
+          <li><a href="#testimonials" class="text-white/50 hover:text-gold transition-fast text-sm">Testimoni</a></li>
+          <li><a href="#contact" class="text-white/50 hover:text-gold transition-fast text-sm">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-display text-base font-semibold mb-5">Menu Populer</h4>
+        <ul class="space-y-3">
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Kopi Hitam Nusantara</a></li>
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Kopi Susu Nusantara</a></li>
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Cappuccino Premium</a></li>
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Caramel Macchiato</a></li>
+          <li><a href="#products" class="text-white/50 hover:text-gold transition-fast text-sm">Kopi Bundle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-display text-base font-semibold mb-5">Jam Operasional</h4>
+        <ul class="space-y-3">
+          <li class="text-white/50 text-sm flex justify-between"><span>Senin - Jumat</span> <span class="text-white/70">10.00 - 22.00</span></li>
+          <li class="text-white/50 text-sm flex justify-between"><span>Sabtu</span> <span class="text-white/70">09.00 - 23.00</span></li>
+          <li class="text-white/50 text-sm flex justify-between"><span>Minggu</span> <span class="text-white/70">09.00 - 23.00</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/40 text-xs">&copy; 2025 KOPI NUSANTARA. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-white/40 hover:text-gold transition-fast text-xs">Kebijakan Privasi</a>
+          <a href="#" class="text-white/40 hover:text-gold transition-fast text-xs">Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-brown-dark text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-brown" aria-label="Scroll to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
